@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Guide: Sole Proprietorship vs. OPC (India)</title>
+
+  <!-- Tailwind + Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Global palette and small utilities -->
+  <style>
+    :root{
+      --ink:#333D4B;
+      --bg:#F8F7F4;
+      --blue:#4A90E2;
+      --orange:#F5A623;
+    }
+    body{ font-family:'Inter',sans-serif; background:var(--bg); color:var(--ink); }
+    .nav-button{ transition:all .25s ease; }
+    .nav-button.active{ background:var(--blue); color:#fff;
+      box-shadow:0 4px 6px -1px rgb(0 0 0/0.1),0 2px 4px -2px rgb(0 0 0/0.1); }
+    .tab-content{ display:none; }
+    .tab-content.active{ display:block; }
+    .flow-diagram{ display:flex; flex-direction:column; gap:1rem; }
+    .flow-step{ position:relative; padding-left:3.5rem; min-height:2.75rem; display:flex; align-items:center; }
+    .flow-step::before{
+      content:attr(data-step); position:absolute; left:0; top:50%; transform:translateY(-50%);
+      width:2.5rem; height:2.5rem; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:700;
+    }
+    .flow-step.prop::before{ background:var(--orange); }
+    .flow-step.opc::before{ background:var(--blue); }
+    .flow-step:not(:last-child)::after{
+      content:''; position:absolute; left:1.25rem; top:50%; height:100%; width:2px; background:#D1D5DB;
+    }
+    .scenario-card{ transition:all .25s ease; cursor:pointer; }
+    .scenario-card.selected{ transform:translateY(-4px);
+      box-shadow:0 10px 15px -3px rgb(0 0 0/0.1),0 4px 6px -4px rgb(0 0 0/0.1);
+      border-color:var(--blue); }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="mx-auto max-w-6xl p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="text-center my-10 md:my-14">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-3">The Founder's Dilemma</h1>
+      <p class="text-base md:text-lg text-gray-600">
+        Learn each path in depth, interactively — then compare and decide the best structure for an online B2B business in India.
+      </p>
+    </header>
+
+    <!-- Global sticky nav -->
+    <nav class="sticky top-0 bg-[color:var(--bg)]/80 backdrop-blur-sm z-10 py-3 md:py-4 mb-10 border-b">
+      <ul class="flex justify-center gap-2 md:gap-4 flex-wrap">
+        <li><a class="nav-link px-4 py-2 rounded-md text-sm md:text-base font-medium text-gray-700 hover:text-[color:var(--blue)]" href="#module-sole">Module A: Sole Proprietorship</a></li>
+        <li><a class="nav-link px-4 py-2 rounded-md text-sm md:text-base font-medium text-gray-700 hover:text-[color:var(--blue)]" href="#module-opc">Module B: OPC</a></li>
+        <li><a class="nav-link px-4 py-2 rounded-md text-sm md:text-base font-medium text-gray-700 hover:text-[color:var(--blue)]" href="#module-compare">Module C: Compare & Tools</a></li>
+        <li><a class="nav-link px-4 py-2 rounded-md text-sm md:text-base font-medium text-gray-700 hover:text-[color:var(--blue)]" href="#module-framework">Module D: Decision Framework</a></li>
+        <li><a class="nav-link px-4 py-2 rounded-md text-sm md:text-base font-medium text-gray-700 hover:text-[color:var(--blue)]" href="#module-common">Module E: Common Regs + 90-Day Checklist</a></li>
+      </ul>
+    </nav>
+
+    <!-- Module Router (progress buttons) -->
+    <section id="router" class="mb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <button data-target="#module-sole" class="w-full border-2 border-[color:var(--orange)] text-[color:var(--orange)] font-semibold px-4 py-3 rounded-lg bg-white hover:bg-[color:var(--orange)] hover:text-white transition">Start Module A</button>
+        <button data-target="#module-opc" class="w-full border-2 border-[color:var(--blue)] text-[color:var(--blue)] font-semibold px-4 py-3 rounded-lg bg-white hover:bg-[color:var(--blue)] hover:text-white transition">Start Module B</button>
+        <button data-target="#module-compare" class="w-full border-2 border-gray-300 text-gray-700 font-semibold px-4 py-3 rounded-lg bg-white hover:bg-gray-50 transition">Go to Comparison</button>
+        <button data-target="#module-framework" class="w-full border-2 border-gray-300 text-gray-700 font-semibold px-4 py-3 rounded-lg bg-white hover:bg-gray-50 transition">Decision Wizard</button>
+        <button data-target="#module-common" class="w-full border-2 border-gray-300 text-gray-700 font-semibold px-4 py-3 rounded-lg bg-white hover:bg-gray-50 transition">Regulations & Checklist</button>
+      </div>
+    </section>
+
+    <!-- MODULE A: Sole Proprietorship (interactive deep dive) -->
+    <section id="module-sole" class="scroll-mt-24 mb-16">
+      <h2 class="text-3xl font-bold mb-3">Module A — Sole Proprietorship</h2>
+      <p class="text-gray-600 mb-6">In-depth and interactive. Learn step by step.</p>
+
+      <!-- PART 2 will populate: identity/liability explainer, registration flow, taxation widget, GST/e-invoice pointers, pros/cons revealers. -->
+      <div id="sole-content" class="space-y-6">
+        <!-- A1. Identity & Liability — explainer card -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Legal Identity & Liability</h3>
+  <p class="text-gray-700">Business and owner are the same legal entity.</p>
+  <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="p-4 rounded-lg bg-orange-50 border border-orange-200">
+      <div class="font-semibold text-[color:var(--orange)] mb-1">Unlimited liability</div>
+      <p class="text-sm text-slate-700">Personal assets are at risk in case of business debts or legal disputes.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Credibility note</div>
+      <p class="text-sm text-slate-700">Institutional credibility is limited versus a company structure.</p>
+    </div>
+  </div>
+</div>
+
+<!-- A2. Registration & Documentation — interactive checklist + flow -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Registration & Documentation</h3>
+  <p class="text-gray-700 mb-4">PAN: Proprietor’s personal PAN is used. Banks typically require two proofs of business to open a current account.</p>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Checklist -->
+    <div>
+      <h4 class="font-semibold mb-2">Proofs and Optional Registrations</h4>
+      <ul id="sole-checklist" class="space-y-2">
+        <li class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 sole-check-item" data-label="GSTIN">
+          <span>GSTIN</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 sole-check-item" data-label="Udyam (MSME)">
+          <span>Udyam (MSME) registration for government incentives</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 sole-check-item" data-label="Shops & Establishments license">
+          <span>Shops &amp; Establishments license (state-level)</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 sole-check-item" data-label="Professional Tax">
+          <span>Professional Tax (in applicable states)</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 sole-check-item" data-label="IEC">
+          <span>Import Export Code (IEC)</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <input type="checkbox" class="mt-1 sole-check-item" data-label="Trademark">
+          <span>Trademark for brand protection</span>
+        </li>
+      </ul>
+
+      <div class="mt-4">
+        <button id="btn-proof-list" class="px-4 py-2 rounded-lg border font-semibold hover:bg-gray-50">Generate bank proof list</button>
+        <p id="proof-output" class="text-sm text-slate-700 mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Flow -->
+    <div>
+      <h4 class="font-semibold mb-2">Fragmented Setup Flow</h4>
+      <div class="flow-diagram">
+        <div class="flow-step prop" data-step="1">Get PAN & Aadhaar</div>
+        <div class="flow-step prop" data-step="2">Apply for Local Licenses (e.g., Udyam, Shop Act)</div>
+        <div class="flow-step prop" data-step="3">Register for GST (if applicable)</div>
+        <div class="flow-step prop" data-step="4">Open Bank Account with 2+ registrations</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- A3. Taxation — mini 44AD calculator -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Taxation (Sec 44AD — Presumptive)</h3>
+  <p class="text-gray-700 mb-4">Eligible up to ₹3 crore turnover if ≤5% receipts in cash. Educational estimate below uses illustrative 6% presumptive income and old-regime individual slabs + 4% cess.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+    <div>
+      <label class="block text-sm font-medium mb-1">Annual Turnover: <span id="sp-turnover-val" class="font-semibold text-[color:var(--blue)]">₹50 Lakh</span></label>
+      <input id="sp-turnover" type="range" min="500000" max="30000000" step="100000" value="5000000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer mb-5">
+
+      <label class="block text-sm font-medium mb-1">Assumed Presumptive Rate</label>
+      <div class="flex gap-3 mb-4">
+        <button id="sp-rate-6" class="px-3 py-2 border rounded-md bg-gray-50 font-medium">6%</button>
+        <button id="sp-rate-8" class="px-3 py-2 border rounded-md bg-gray-50 font-medium">8% (if mostly cash)</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 bg-gray-50 rounded-lg border">
+          <div class="text-sm text-slate-600">Presumptive Income</div>
+          <div id="sp-income" class="text-lg font-bold">₹0</div>
+        </div>
+        <div class="p-4 bg-gray-50 rounded-lg border">
+          <div class="text-sm text-slate-600">Estimated Income Tax (+cess)</div>
+          <div id="sp-tax" class="text-lg font-bold">₹0</div>
+        </div>
+      </div>
+
+      <p class="mt-2 text-xs text-gray-500">Actual outcome depends on regime, surcharge, deductions and conditions. Audit is required if turnover exceeds limits or presumptive provisions aren’t followed.</p>
+    </div>
+
+    <!-- Simple visual -->
+    <div class="p-5 rounded-lg bg-blue-50 border border-blue-200">
+      <h4 class="font-semibold mb-2">How this works</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>We compute presumptive income = turnover × chosen rate.</li>
+        <li>Then apply an illustrative slab-based individual tax + 4% cess.</li>
+        <li>This is for learning only; consult your CA for exact computations.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- A4. Indirect Tax (GST) & E-Invoicing -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Indirect Tax (GST) & E-Invoicing</h3>
+  <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+    <li>Same GST rules as other entities; regular filings (e.g., GSTR-1, GSTR-3B) as applicable.</li>
+    <li>E-invoicing compulsory above ₹5 crore aggregate turnover (since FY 2017–18 basis).</li>
+  </ul>
+</div>
+
+<!-- A5. Data Protection & Payments -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Data Protection (DPDP) & Payments</h3>
+  <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+    <li>Comply with DPDP: notice, consent, safeguards, user rights, breach reporting.</li>
+    <li>Payment gateway integration allowed; cannot act as aggregator without RBI authorization.</li>
+  </ul>
+</div>
+
+<!-- A6. Compliance & Costs -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Compliance & Costs</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="p-4 bg-gray-50 rounded-lg border">
+      <div class="font-semibold mb-1">Setup Cost</div>
+      <p class="text-sm text-slate-700">Minimal. Government registrations mostly free/low-cost.</p>
+    </div>
+    <div class="p-4 bg-gray-50 rounded-lg border">
+      <div class="font-semibold mb-1">Recurring Cost</div>
+      <p class="text-sm text-slate-700">GST returns, income tax filing, optional CA/bookkeeping fees.</p>
+    </div>
+    <div class="p-4 bg-gray-50 rounded-lg border">
+      <div class="font-semibold mb-1">Audit</div>
+      <p class="text-sm text-slate-700">Only if tax thresholds crossed or presumptive not followed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- A7. Advantages & Disadvantages — flip cards -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-4">Advantages & Disadvantages</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="p-5 rounded-xl border hover:shadow-md transition">
+      <h4 class="font-semibold text-[color:var(--orange)] mb-2">Advantages</h4>
+      <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+        <li>Easy and quick setup.</li>
+        <li>Low cost and minimal compliance.</li>
+        <li>Full control with the proprietor.</li>
+      </ul>
+    </div>
+    <div class="p-5 rounded-xl border hover:shadow-md transition">
+      <h4 class="font-semibold text-red-600 mb-2">Disadvantages</h4>
+      <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+        <li>Unlimited liability.</li>
+        <li>Lack of credibility with investors or large B2B buyers.</li>
+        <li>Cannot raise equity funding.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- A8. Exact text (verbatim for Module A only) -->
+<details class="group bg-white rounded-xl border shadow-sm p-6">
+  <summary class="font-semibold cursor-pointer flex items-center justify-between">
+    <span>Show Exact Text for Module A (verbatim)</span>
+    <span class="text-xs text-slate-500">toggle</span>
+  </summary>
+  <div class="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
+2. Sole Proprietorship – In-Depth
+2.1 Legal Identity & Liability
+• Business and owner are the same legal entity.
+• Unlimited liability: personal assets are at risk in case of business debts or legal disputes.
+2.2 Registration & Documentation
+• PAN: Proprietor’s personal PAN is used.
+• Current Account: Banks require two proofs of business (GSTIN, Udyam, Shops & Establishments license, IEC, etc.).
+• Optional Registrations:
+• Shops & Establishments license (state-level).
+• Professional Tax (in applicable states).
+• Udyam (MSME) registration for government incentives.
+• Trademark for brand protection.
+2.3 Taxation
+• Taxed under individual income tax slabs.
+• Eligible for presumptive taxation (Sec 44AD) up to ₹3 crore turnover if ≤5% receipts in cash.
+• Audit required if turnover exceeds limits or presumptive provisions aren’t followed.
+2.4 Indirect Tax (GST)
+• Same GST rules as other entities.
+• E-invoicing compulsory above ₹5 crore turnover.
+2.5 Data Protection & Payments
+• Must comply with DPDP (notice, consent, safeguards, breach reporting).
+• Payment gateway integration allowed; cannot act as aggregator without RBI authorization.
+2.6 Compliance & Costs
+• Setup Cost: Minimal. Government registrations mostly free/low-cost.
+• Recurring Cost: GST returns, income tax filing, optional CA/bookkeeping fees.
+• Audit: Only if tax thresholds crossed.
+2.7 Advantages
+• Easy and quick setup.
+• Low cost and minimal compliance.
+• Full control with the proprietor.
+2.8 Disadvantages
+• Unlimited liability.
+• Lack of credibility with investors or large B2B buyers.
+• Cannot raise equity funding.
+  </div>
+</details>
+
+        <div class="p-6 bg-white rounded-xl border shadow-sm">
+          <p class="text-sm text-gray-500">Coming in Part 2: interactive cards, flows, and calculators for Sole Proprietorship.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE B: OPC (interactive deep dive) -->
+    <section id="module-opc" class="scroll-mt-24 mb-16">
+      <h2 class="text-3xl font-bold mb-3">Module B — One Person Company (OPC)</h2>
+      <p class="text-gray-600 mb-6">In-depth and interactive. Learn step by step.</p>
+
+      <!-- PART 3 will populate: incorporation flow, audit/ROC timeline, tax explainer, 2021 relaxations, pros/cons. -->
+      <div id="opc-content" class="space-y-6">
+        <!-- B1. Legal Identity & Liability -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Legal Identity & Liability</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="p-4 rounded-lg bg-blue-50 border border-blue-200">
+      <div class="font-semibold text-[color:var(--blue)] mb-1">Separate legal entity</div>
+      <p class="text-sm text-slate-700">OPC is incorporated under the Companies Act, 2013.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Limited liability</div>
+      <p class="text-sm text-slate-700">Liability limited to the company’s share capital.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Nominee requirement</div>
+      <p class="text-sm text-slate-700">One nominee must be appointed to take over on death/incapacity of the sole member.</p>
+    </div>
+  </div>
+</div>
+
+<!-- B2. 2021 Relaxations — toggles -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">2021 Relaxations (OPC)</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <label class="flex items-start gap-3 p-4 rounded-lg border bg-gray-50">
+      <input id="opc-nri" type="checkbox" class="mt-1">
+      <span class="text-sm">
+        NRIs can incorporate OPCs (minimum 120 days residence).
+      </span>
+    </label>
+    <label class="flex items-start gap-3 p-4 rounded-lg border bg-gray-50">
+      <input id="opc-limits" type="checkbox" class="mt-1">
+      <span class="text-sm">
+        Turnover and paid-up capital limits for conversion removed.
+      </span>
+    </label>
+    <label class="flex items-start gap-3 p-4 rounded-lg border bg-gray-50">
+      <input id="opc-convert" type="checkbox" class="mt-1">
+      <span class="text-sm">
+        Voluntary conversion to Private Limited allowed anytime.
+      </span>
+    </label>
+  </div>
+  <p id="relaxation-note" class="text-sm text-slate-700 mt-3"></p>
+</div>
+
+<!-- B3. Incorporation Flow (SPICe+) -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Incorporation (SPICe+)</h3>
+  <p class="text-gray-700 mb-4">Typical timeline 7–15 working days (illustrative).</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <div class="flow-diagram">
+        <div class="flow-step opc" data-step="1">Reserve Company Name (SPICe+ Part A)</div>
+        <div class="flow-step opc" data-step="2">Prepare and file Part B with DIN, DSC, MOA, AOA</div>
+        <div class="flow-step opc" data-step="3">AGILE-PRO-S bundled registrations</div>
+        <div class="flow-step opc" data-step="4">Receive Certificate of Incorporation</div>
+      </div>
+    </div>
+    <div class="p-5 rounded-lg bg-blue-50 border border-blue-200">
+      <h4 class="font-semibold mb-2">Docs & artefacts</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>DIN and DSC for director</li>
+        <li>Memorandum (MOA) and Articles (AOA)</li>
+        <li>Registered office proofs</li>
+        <li>Nominee consent</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- B4. Post-Incorporation Compliance Timeline -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Post-Incorporation Compliance</h3>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Statutory audit</div>
+      <p class="text-sm text-slate-700">Mandatory every year, irrespective of turnover.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Board meetings</div>
+      <p class="text-sm text-slate-700">One per half-year with 90-day gap (waived if sole director).</p>
+      <label class="mt-2 flex items-center gap-2 text-sm"><input id="sole-director" type="checkbox"> Sole director?</label>
+      <p id="board-note" class="text-xs text-slate-600 mt-1"></p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">ROC annual filings</div>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+        <li>AOC-4 (financials): within 180 days of FY end</li>
+        <li>MGT-7A (annual return): within 60 days of filing AOC-4</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+    <div>
+      <label class="block text-sm font-medium mb-1">Financial Year End</label>
+      <input id="fy-end" type="date" class="w-full border rounded-md px-3 py-2" />
+      <p class="text-xs text-gray-500 mt-1">Set to 31-Mar of the FY (e.g., 2026-03-31).</p>
+    </div>
+    <div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">AOC-4 due by</div>
+        <div id="due-aoc4" class="font-semibold">—</div>
+      </div>
+    </div>
+    <div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">MGT-7A due by (guided)</div>
+        <div id="due-mgt7a" class="font-semibold">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B5. Taxation (Corporate, 115BAA) — estimator -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Taxation (Corporate — Sec 115BAA)</h3>
+  <p class="text-gray-700 mb-4">Company can opt for 22% corporate tax plus cess. MAT not applicable under 115BAA. The estimator below uses an illustrative effective rate of 25.17%.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+    <div>
+      <label class="block text-sm font-medium mb-1">Annual Turnover: <span id="opc-turnover-val" class="font-semibold text-[color:var(--blue)]">₹50 Lakh</span></label>
+      <input id="opc-turnover" type="range" min="1000000" max="50000000" step="100000" value="5000000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer mb-5">
+
+      <label class="block text-sm font-medium mb-1">Net Profit Margin: <span id="opc-margin-val" class="font-semibold text-[color:var(--blue)]">20%</span></label>
+      <input id="opc-margin" type="range" min="5" max="80" step="1" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div class="p-3 bg-gray-50 rounded-lg border">
+          <div class="text-xs text-slate-600">Profit</div>
+          <div id="opc-profit" class="font-semibold">₹0</div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-lg border">
+          <div class="text-xs text-slate-600">Estimated Corporate Tax</div>
+          <div id="opc-tax" class="font-semibold">₹0</div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-lg border">
+          <div class="text-xs text-slate-600">Effective Rate (illustrative)</div>
+          <div class="font-semibold">~25.17%</div>
+        </div>
+      </div>
+
+      <p class="mt-2 text-xs text-gray-500">For illustration only. Real liability can vary by surcharge, cess, deductions, and eligibility conditions under 115BAA.</p>
+    </div>
+
+    <div class="p-5 rounded-lg bg-blue-50 border border-blue-200">
+      <h4 class="font-semibold mb-2">What you should remember</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>Tax is on profits, not turnover.</li>
+        <li>OPC can later convert to a Private Limited to raise equity.</li>
+        <li>Same GST, e-invoicing, IEC and DPDP obligations as other entities.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- B6. Advantages & Disadvantages -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-4">Advantages & Disadvantages</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="p-5 rounded-xl border hover:shadow-md transition">
+      <h4 class="font-semibold text-[color:var(--blue)] mb-2">Advantages</h4>
+      <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+        <li>Limited liability.</li>
+        <li>Corporate recognition improves credibility.</li>
+        <li>Easier to raise loans; investors prefer company structures.</li>
+        <li>Easy conversion to Private Limited Company.</li>
+      </ul>
+    </div>
+    <div class="p-5 rounded-xl border hover:shadow-md transition">
+      <h4 class="font-semibold text-red-600 mb-2">Disadvantages</h4>
+      <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+        <li>Higher compliance and costs.</li>
+        <li>Annual audit mandatory, irrespective of turnover.</li>
+        <li>Requires nominee appointment.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- B7. Exact text (verbatim for Module B only) -->
+<details class="group bg-white rounded-xl border shadow-sm p-6">
+  <summary class="font-semibold cursor-pointer flex items-center justify-between">
+    <span>Show Exact Text for Module B (verbatim)</span>
+    <span class="text-xs text-slate-500">toggle</span>
+  </summary>
+  <div class="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
+3. One Person Company (OPC) – In-Depth
+3.1 Legal Identity & Liability
+• OPC is a separate legal entity under Companies Act, 2013.
+• Limited liability: liability limited to the company’s share capital.
+• Requires one nominee (who takes over on death/incapacity of the sole member).
+3.2 2021 Relaxations
+• NRIs can now incorporate OPCs (minimum 120 days residence).
+• Turnover and paid-up capital limits for conversion removed.
+• Voluntary conversion to Private Limited Company allowed anytime.
+3.3 Incorporation
+• Done through SPICe+ form with MCA.
+• Requires DIN, DSC, MOA, AOA.
+• Takes 7–15 working days typically.
+3.4 Post-Incorporation Compliance
+• Statutory Audit: Mandatory every year, irrespective of turnover.
+• Board Meetings: One per half-year with 90-day gap (waived if sole director).
+• Annual Filings:
+• AOC-4 (financials): within 180 days of financial year end.
+• MGT-7A (annual return): within 60 days of filing AOC-4.
+3.5 Taxation
+• Taxed as a company.
+• Can opt for 22% corporate tax (Sec 115BAA) plus cess.
+• MAT not applicable under 115BAA.
+3.6 Other Obligations
+• GST and e-invoicing rules identical to proprietorship.
+• IEC and DPDP compliance identical.
+3.7 Compliance & Costs
+• Setup Cost: Higher (ROC fees, stamp duty, professional fees).
+• Recurring Cost: Annual audit + ROC filings + tax filings + GST returns.
+3.8 Advantages
+• Limited liability.
+• Corporate recognition improves credibility.
+• Easier to raise loans and investors prefer company structures.
+• Easy conversion to Private Limited Company.
+3.9 Disadvantages
+• Higher compliance and costs.
+• Annual audit mandatory, irrespective of turnover.
+• Requires nominee appointment.
+  </div>
+</details>
+        <div class="p-6 bg-white rounded-xl border shadow-sm">
+          <p class="text-sm text-gray-500">Coming in Part 3: interactive OPC flows, audit timeline, and corporate tax explainer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE C: Comparison & Tools -->
+    <section id="module-compare" class="scroll-mt-24 mb-16">
+      <h2 class="text-3xl font-bold mb-3">Module C — Comparison & Tools</h2>
+      <p class="text-gray-600 mb-6">Hands-on tools to compare Sole vs OPC for online B2B.</p>
+
+      <!-- PART 4 will populate: side-by-side matrix, Interactive Tax Estimator, compliance chart, setup-flow compare. -->
+      <div id="compare-content" class="space-y-6">
+         <!-- B1. Legal Identity & Liability -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Legal Identity & Liability</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="p-4 rounded-lg bg-blue-50 border border-blue-200">
+      <div class="font-semibold text-[color:var(--blue)] mb-1">Separate legal entity</div>
+      <p class="text-sm text-slate-700">OPC is incorporated under the Companies Act, 2013.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Limited liability</div>
+      <p class="text-sm text-slate-700">Liability limited to the company’s share capital.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Nominee requirement</div>
+      <p class="text-sm text-slate-700">One nominee must be appointed to take over on death/incapacity of the sole member.</p>
+    </div>
+  </div>
+</div>
+
+<!-- B2. 2021 Relaxations — toggles -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">2021 Relaxations (OPC)</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <label class="flex items-start gap-3 p-4 rounded-lg border bg-gray-50">
+      <input id="opc-nri" type="checkbox" class="mt-1">
+      <span class="text-sm">
+        NRIs can incorporate OPCs (minimum 120 days residence).
+      </span>
+    </label>
+    <label class="flex items-start gap-3 p-4 rounded-lg border bg-gray-50">
+      <input id="opc-limits" type="checkbox" class="mt-1">
+      <span class="text-sm">
+        Turnover and paid-up capital limits for conversion removed.
+      </span>
+    </label>
+    <label class="flex items-start gap-3 p-4 rounded-lg border bg-gray-50">
+      <input id="opc-convert" type="checkbox" class="mt-1">
+      <span class="text-sm">
+        Voluntary conversion to Private Limited allowed anytime.
+      </span>
+    </label>
+  </div>
+  <p id="relaxation-note" class="text-sm text-slate-700 mt-3"></p>
+</div>
+
+<!-- B3. Incorporation Flow (SPICe+) -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Incorporation (SPICe+)</h3>
+  <p class="text-gray-700 mb-4">Typical timeline 7–15 working days (illustrative).</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <div class="flow-diagram">
+        <div class="flow-step opc" data-step="1">Reserve Company Name (SPICe+ Part A)</div>
+        <div class="flow-step opc" data-step="2">Prepare and file Part B with DIN, DSC, MOA, AOA</div>
+        <div class="flow-step opc" data-step="3">AGILE-PRO-S bundled registrations</div>
+        <div class="flow-step opc" data-step="4">Receive Certificate of Incorporation</div>
+      </div>
+    </div>
+    <div class="p-5 rounded-lg bg-blue-50 border border-blue-200">
+      <h4 class="font-semibold mb-2">Docs & artefacts</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>DIN and DSC for director</li>
+        <li>Memorandum (MOA) and Articles (AOA)</li>
+        <li>Registered office proofs</li>
+        <li>Nominee consent</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- B4. Post-Incorporation Compliance Timeline -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Post-Incorporation Compliance</h3>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Statutory audit</div>
+      <p class="text-sm text-slate-700">Mandatory every year, irrespective of turnover.</p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">Board meetings</div>
+      <p class="text-sm text-slate-700">One per half-year with 90-day gap (waived if sole director).</p>
+      <label class="mt-2 flex items-center gap-2 text-sm"><input id="sole-director" type="checkbox"> Sole director?</label>
+      <p id="board-note" class="text-xs text-slate-600 mt-1"></p>
+    </div>
+    <div class="p-4 rounded-lg bg-gray-50 border">
+      <div class="font-semibold mb-1">ROC annual filings</div>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+        <li>AOC-4 (financials): within 180 days of FY end</li>
+        <li>MGT-7A (annual return): within 60 days of filing AOC-4</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+    <div>
+      <label class="block text-sm font-medium mb-1">Financial Year End</label>
+      <input id="fy-end" type="date" class="w-full border rounded-md px-3 py-2" />
+      <p class="text-xs text-gray-500 mt-1">Set to 31-Mar of the FY (e.g., 2026-03-31).</p>
+    </div>
+    <div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">AOC-4 due by</div>
+        <div id="due-aoc4" class="font-semibold">—</div>
+      </div>
+    </div>
+    <div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">MGT-7A due by (guided)</div>
+        <div id="due-mgt7a" class="font-semibold">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B5. Taxation (Corporate, 115BAA) — estimator -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Taxation (Corporate — Sec 115BAA)</h3>
+  <p class="text-gray-700 mb-4">Company can opt for 22% corporate tax plus cess. MAT not applicable under 115BAA. The estimator below uses an illustrative effective rate of 25.17%.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+    <div>
+      <label class="block text-sm font-medium mb-1">Annual Turnover: <span id="opc-turnover-val" class="font-semibold text-[color:var(--blue)]">₹50 Lakh</span></label>
+      <input id="opc-turnover" type="range" min="1000000" max="50000000" step="100000" value="5000000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer mb-5">
+
+      <label class="block text-sm font-medium mb-1">Net Profit Margin: <span id="opc-margin-val" class="font-semibold text-[color:var(--blue)]">20%</span></label>
+      <input id="opc-margin" type="range" min="5" max="80" step="1" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div class="p-3 bg-gray-50 rounded-lg border">
+          <div class="text-xs text-slate-600">Profit</div>
+          <div id="opc-profit" class="font-semibold">₹0</div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-lg border">
+          <div class="text-xs text-slate-600">Estimated Corporate Tax</div>
+          <div id="opc-tax" class="font-semibold">₹0</div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-lg border">
+          <div class="text-xs text-slate-600">Effective Rate (illustrative)</div>
+          <div class="font-semibold">~25.17%</div>
+        </div>
+      </div>
+
+      <p class="mt-2 text-xs text-gray-500">For illustration only. Real liability can vary by surcharge, cess, deductions, and eligibility conditions under 115BAA.</p>
+    </div>
+
+    <div class="p-5 rounded-lg bg-blue-50 border border-blue-200">
+      <h4 class="font-semibold mb-2">What you should remember</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>Tax is on profits, not turnover.</li>
+        <li>OPC can later convert to a Private Limited to raise equity.</li>
+        <li>Same GST, e-invoicing, IEC and DPDP obligations as other entities.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- B6. Advantages & Disadvantages -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-4">Advantages & Disadvantages</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="p-5 rounded-xl border hover:shadow-md transition">
+      <h4 class="font-semibold text-[color:var(--blue)] mb-2">Advantages</h4>
+      <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+        <li>Limited liability.</li>
+        <li>Corporate recognition improves credibility.</li>
+        <li>Easier to raise loans; investors prefer company structures.</li>
+        <li>Easy conversion to Private Limited Company.</li>
+      </ul>
+    </div>
+    <div class="p-5 rounded-xl border hover:shadow-md transition">
+      <h4 class="font-semibold text-red-600 mb-2">Disadvantages</h4>
+      <ul class="list-disc pl-5 text-slate-700 space-y-1.5">
+        <li>Higher compliance and costs.</li>
+        <li>Annual audit mandatory, irrespective of turnover.</li>
+        <li>Requires nominee appointment.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- B7. Exact text (verbatim for Module B only) -->
+<details class="group bg-white rounded-xl border shadow-sm p-6">
+  <summary class="font-semibold cursor-pointer flex items-center justify-between">
+    <span>Show Exact Text for Module B (verbatim)</span>
+    <span class="text-xs text-slate-500">toggle</span>
+  </summary>
+  <div class="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
+3. One Person Company (OPC) – In-Depth
+3.1 Legal Identity & Liability
+• OPC is a separate legal entity under Companies Act, 2013.
+• Limited liability: liability limited to the company’s share capital.
+• Requires one nominee (who takes over on death/incapacity of the sole member).
+3.2 2021 Relaxations
+• NRIs can now incorporate OPCs (minimum 120 days residence).
+• Turnover and paid-up capital limits for conversion removed.
+• Voluntary conversion to Private Limited Company allowed anytime.
+3.3 Incorporation
+• Done through SPICe+ form with MCA.
+• Requires DIN, DSC, MOA, AOA.
+• Takes 7–15 working days typically.
+3.4 Post-Incorporation Compliance
+• Statutory Audit: Mandatory every year, irrespective of turnover.
+• Board Meetings: One per half-year with 90-day gap (waived if sole director).
+• Annual Filings:
+• AOC-4 (financials): within 180 days of financial year end.
+• MGT-7A (annual return): within 60 days of filing AOC-4.
+3.5 Taxation
+• Taxed as a company.
+• Can opt for 22% corporate tax (Sec 115BAA) plus cess.
+• MAT not applicable under 115BAA.
+3.6 Other Obligations
+• GST and e-invoicing rules identical to proprietorship.
+• IEC and DPDP compliance identical.
+3.7 Compliance & Costs
+• Setup Cost: Higher (ROC fees, stamp duty, professional fees).
+• Recurring Cost: Annual audit + ROC filings + tax filings + GST returns.
+3.8 Advantages
+• Limited liability.
+• Corporate recognition improves credibility.
+• Easier to raise loans and investors prefer company structures.
+• Easy conversion to Private Limited Company.
+3.9 Disadvantages
+• Higher compliance and costs.
+• Annual audit mandatory, irrespective of turnover.
+• Requires nominee appointment.
+  </div>
+</details>
+        <div class="p-6 bg-white rounded-xl border shadow-sm">
+          <p class="text-sm text-gray-500">Coming in Part 4: tax estimator, compliance chart, and comparison matrix.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE D: Framework & Decisioning -->
+    <section id="module-framework" class="scroll-mt-24 mb-16">
+      <h2 class="text-3xl font-bold mb-3">Module D — Decision Framework</h2>
+      <p class="text-gray-600 mb-6">Scenario-based guidance and tailored recommendations.</p>
+
+      <!-- PART 5 will populate: scenario selector and recommendation logic. -->
+      <div id="framework-content" class="space-y-6">
+        <!-- D1. Scenario Selector (quick picks) -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Scenario Selector</h3>
+  <p class="text-gray-700 mb-4">Pick the description that best matches your venture. You’ll see an instant recommendation, then you can refine it with the wizard below.</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+    <button class="scenario-card w-full border-2 border-transparent bg-gray-50 hover:bg-gray-100 rounded-xl p-5 text-left" data-scenario="mvp">
+      <div class="font-semibold">Testing an Idea (MVP)</div>
+      <div class="text-xs text-slate-600 mt-1">Rapid validation, low stakes, minimal contracts.</div>
+    </button>
+    <button class="scenario-card w-full border-2 border-transparent bg-gray-50 hover:bg-gray-100 rounded-xl p-5 text-left" data-scenario="saas">
+      <div class="font-semibold">Building a Scalable Service/SaaS</div>
+      <div class="text-xs text-slate-600 mt-1">Enterprise clients, SLAs, data obligations.</div>
+    </button>
+    <button class="scenario-card w-full border-2 border-transparent bg-gray-50 hover:bg-gray-100 rounded-xl p-5 text-left" data-scenario="export">
+      <div class="font-semibold">Exporting Goods or Services</div>
+      <div class="text-xs text-slate-600 mt-1">Cross-border buyers, IEC, bank diligence.</div>
+    </button>
+    <button class="scenario-card w-full border-2 border-transparent bg-gray-50 hover:bg-gray-100 rounded-xl p-5 text-left" data-scenario="funding">
+      <div class="font-semibold">Seeking Angel/VC Funding</div>
+      <div class="text-xs text-slate-600 mt-1">Cap table, due diligence, future equity.</div>
+    </button>
+  </div>
+
+  <div id="scenario-output" class="p-4 rounded-lg border bg-gray-50 text-sm text-slate-800">
+    Select a scenario to see the recommendation.
+  </div>
+</div>
+
+<!-- D2. Decision Wizard (guided questions) -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-2">Decision Wizard</h3>
+  <p class="text-gray-700 mb-4">Answer three quick questions for a tailored recommendation.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Q1 -->
+    <div>
+      <div class="font-semibold mb-1">Primary priority right now</div>
+      <div class="space-y-2">
+        <label class="flex items-center gap-2 text-sm"><input type="radio" name="q1" value="simplicity"> Simplicity & speed to launch</label>
+        <label class="flex items-center gap-2 text-sm"><input type="radio" name="q1" value="structure"> Structure, credibility & scale</label>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div>
+      <div class="font-semibold mb-1">Expected liability exposure (contracts, data, refunds)</div>
+      <select id="q2" class="w-full border rounded-md px-3 py-2 text-sm">
+        <option value="">Select...</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <!-- Q3 -->
+    <div>
+      <div class="font-semibold mb-1">Near-term plans</div>
+      <div class="space-y-2">
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="q3-enterprise"> Sell to enterprise clients</label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="q3-export"> Export/cross-border deals</label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="q3-funding"> Raise equity funding</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="btn-run-decision" class="px-4 py-2 rounded-lg border font-semibold hover:bg-gray-50">Run Recommendation</button>
+    <button id="btn-reset-decision" class="px-4 py-2 rounded-lg border font-semibold hover:bg-gray-50">Reset</button>
+  </div>
+
+  <div id="decision-output" class="mt-4 p-4 rounded-lg border bg-gray-50">
+    <div class="text-sm text-slate-700">Your personalized recommendation will appear here.</div>
+  </div>
+</div>
+
+<!-- D3. “Which to choose?” guidance cards -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-3">Which to choose (from your brief)</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="p-5 rounded-xl border">
+      <h4 class="font-semibold text-[color:var(--orange)] mb-1">Choose Sole Proprietorship if</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>You want to launch quickly with minimal costs.</li>
+        <li>Business is at pilot stage with limited liability exposure.</li>
+        <li>You don’t plan immediate equity funding or large institutional contracts.</li>
+      </ul>
+    </div>
+    <div class="p-5 rounded-xl border">
+      <h4 class="font-semibold text-[color:var(--blue)] mb-1">Choose OPC if</h4>
+      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+        <li>You want liability protection.</li>
+        <li>You expect to work with enterprise clients or overseas partners.</li>
+        <li>You plan to raise funds or scale significantly.</li>
+        <li>You want a pathway to convert into a Private Limited Company later.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- D4. Decision Framework — exact text (verbatim) -->
+<details class="group bg-white rounded-xl border shadow-sm p-6">
+  <summary class="font-semibold cursor-pointer flex items-center justify-between">
+    <span>Show Exact Text for Decision Framework (verbatim)</span>
+    <span class="text-xs text-slate-500">toggle</span>
+  </summary>
+  <div class="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
+5. Decision Framework
+• Choose Sole Proprietorship if:
+• You want to launch quickly with minimal costs.
+• Business is at pilot stage with limited liability exposure.
+• You don’t plan immediate equity funding or large institutional contracts.
+• Choose OPC if:
+• You want liability protection.
+• You expect to work with enterprise clients or overseas partners.
+• You plan to raise funds or scale significantly.
+• You want a clear pathway to convert into a Private Limited Company later.
+  </div>
+</details>
+
+        <div class="p-6 bg-white rounded-xl border shadow-sm">
+          <p class="text-sm text-gray-500">Coming in Part 5: scenario selector and decision wizard.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE E: Common Regulations + 90-Day Checklist -->
+    <section id="module-common" class="scroll-mt-24 mb-20">
+      <h2 class="text-3xl font-bold mb-3">Module E — Common Regulations & 90-Day Checklist</h2>
+      <p class="text-gray-600 mb-6">Everything both structures must follow, plus an action plan.</p>
+
+      <!-- PART 6 will populate: DPDP, GST thresholds, IEC, payments/marketplace, and interactive checklist. -->
+      <div id="common-content" class="space-y-6">
+        <!-- E1. Regulatory Context — Interactive Panels -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-3">Regulatory Context (Common to Both)</h3>
+
+  <!-- GST Registration -->
+  <div class="p-4 rounded-lg border mb-4">
+    <h4 class="font-semibold mb-2">1) GST Registration</h4>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div>
+        <label class="block text-sm font-medium mb-1">Nature of supply</label>
+        <div class="flex items-center gap-4 text-sm">
+          <label class="flex items-center gap-2"><input type="radio" name="gst-nature" value="goods" checked> Goods</label>
+          <label class="flex items-center gap-2"><input type="radio" name="gst-nature" value="services"> Services</label>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Thresholds: ₹40 lakh (goods), ₹20 lakh (services).</p>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Annual turnover</label>
+        <input id="gst-turnover" type="number" min="0" step="10000" value="1500000" class="w-full border rounded-md px-3 py-2" placeholder="Enter amount in INR">
+      </div>
+      <div class="text-sm">
+        <label class="flex items-center gap-2 mb-1"><input id="gst-interstate" type="checkbox"> Inter-state supply in specific cases</label>
+        <label class="flex items-center gap-2"><input id="gst-rcm" type="checkbox"> Reverse charge applicability</label>
+      </div>
+    </div>
+    <div class="mt-3 p-3 bg-gray-50 rounded-lg border">
+      <div class="text-xs text-slate-600">Result</div>
+      <div id="gst-result" class="font-semibold">—</div>
+    </div>
+  </div>
+
+  <!-- E-Invoicing -->
+  <div class="p-4 rounded-lg border mb-4">
+    <h4 class="font-semibold mb-2">2) E‑Invoicing</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+      <div>
+        <label class="block text-sm font-medium mb-1">Highest aggregate turnover since FY 2017–18</label>
+        <input id="einv-highest" type="number" min="0" step="10000" value="60000000" class="w-full border rounded-md px-3 py-2" placeholder="Enter amount in INR">
+        <p class="text-xs text-slate-500 mt-1">If aggregate turnover exceeds ₹5 crore in any financial year since 2017–18, e‑invoicing is compulsory.</p>
+      </div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">E‑invoicing status</div>
+        <div id="einv-result" class="font-semibold">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IEC -->
+  <div class="p-4 rounded-lg border mb-4">
+    <h4 class="font-semibold mb-2">3) Import/Export (IEC)</h4>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div>
+        <label class="block text-sm font-medium mb-1">Last IEC update date</label>
+        <input id="iec-last" type="date" class="w-full border rounded-md px-3 py-2">
+        <p class="text-xs text-slate-500 mt-1">IEC must be updated annually between Apr 1 and Jun 30, else deactivated until updated.</p>
+      </div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">Status</div>
+        <div id="iec-status" class="font-semibold">—</div>
+      </div>
+      <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+        <div class="text-xs text-slate-600">Next action</div>
+        <div id="iec-action" class="font-semibold">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DPDP -->
+  <div class="p-4 rounded-lg border mb-4">
+    <h4 class="font-semibold mb-2">4) Data Protection (DPDP Act, 2023)</h4>
+    <p class="text-sm text-slate-700">Online businesses collecting customer data are “Data Fiduciaries”. Check requirements and generate a draft checklist.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="space-y-2 text-sm">
+        <label class="flex items-center gap-2"><input class="dpdp-item" type="checkbox" data-label="User consent"> User consent</label>
+        <label class="flex items-center gap-2"><input class="dpdp-item" type="checkbox" data-label="Clear privacy notice"> Clear privacy notice</label>
+        <label class="flex items-center gap-2"><input class="dpdp-item" type="checkbox" data-label="Security safeguards"> Security safeguards</label>
+        <label class="flex items-center gap-2"><input class="dpdp-item" type="checkbox" data-label="User rights (access, correction, erasure)"> User rights (access, correction, erasure)</label>
+        <label class="flex items-center gap-2"><input class="dpdp-item" type="checkbox" data-label="Breach notifications"> Breach notifications (Board & affected individuals)</label>
+      </div>
+      <div>
+        <button id="dpdp-build" class="px-3 py-2 border rounded-md font-semibold hover:bg-gray-50">Generate DPDP checklist</button>
+        <pre id="dpdp-output" class="mt-2 p-3 bg-gray-50 rounded-lg border text-xs overflow-auto"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payments -->
+  <div class="p-4 rounded-lg border mb-4">
+    <h4 class="font-semibold mb-2">5) Payments</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="text-sm space-y-2">
+        <label class="flex items-center gap-2"><input type="radio" name="pay-mode" value="merchant" checked> Collecting via licensed Payment Gateway/Aggregator (merchant)</label>
+        <label class="flex items-center gap-2"><input type="radio" name="pay-mode" value="marketplace"> Running a marketplace (settling funds to multiple sellers)</label>
+      </div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">Status</div>
+        <div id="pay-result" class="font-semibold">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketplace Rules -->
+  <div class="p-4 rounded-lg border">
+    <h4 class="font-semibold mb-2">6) Marketplace Rules</h4>
+    <p class="text-sm text-slate-700 mb-2">E‑commerce operators must comply with:</p>
+    <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5 mb-4">
+      <li>Income Tax TDS (Section 194‑O): 0.1% of gross sales (from 1 Oct 2024).</li>
+      <li>GST TCS (Section 52): deducted by e‑commerce operators.</li>
+    </ul>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div>
+        <label class="block text-sm font-medium mb-1">Gross sales (illustrative)</label>
+        <input id="tds-gross" type="number" min="0" step="1000" value="1000000" class="w-full border rounded-md px-3 py-2">
+      </div>
+      <div class="p-3 bg-gray-50 rounded-lg border">
+        <div class="text-xs text-slate-600">TDS @ 0.1%</div>
+        <div id="tds-result" class="font-semibold">—</div>
+      </div>
+      <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+        <div class="text-xs text-slate-600">GST TCS</div>
+        <div class="text-sm">Operator deducts TCS under Section 52 (rate per GST rules).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E2. First 90‑Day Interactive Checklist -->
+<div class="bg-white rounded-xl border shadow-sm p-6">
+  <h3 class="text-xl font-bold mb-3">First 90‑Day Compliance Checklist</h3>
+  <div class="mb-3">
+    <div class="h-2 bg-gray-200 rounded">
+      <div id="chk-progress" class="h-2 rounded" style="width:0%; background: var(--blue);"></div>
+    </div>
+    <div id="chk-count" class="text-xs text-slate-600 mt-1">0/9 complete</div>
+  </div>
+
+  <ul id="chk-list" class="space-y-2 text-sm">
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Register brand domain + file trademark"> <span>Register brand domain + file trademark.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Get GST registration if required"> <span>Get GST registration if required.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Apply for IEC if cross-border business planned (set reminder for annual update)"> <span>Apply for IEC if cross-border business planned (set reminder for annual update).</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Draft privacy policy, data protection agreements, and implement DPDP controls"> <span>Draft privacy policy, data protection agreements, and implement DPDP controls.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Open current account with valid proofs"> <span>Open current account with valid proofs.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Integrate with licensed payment gateway"> <span>Integrate with licensed payment gateway.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Draft vendor/customer contracts & refund policy"> <span>Draft vendor/customer contracts & refund policy.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Setup accounting system for GST & income tax"> <span>Setup accounting system for GST & income tax.</span></label></li>
+    <li><label class="flex items-start gap-3"><input class="chk-item mt-1" type="checkbox" data-label="Prepare compliance calendar (GST returns, IEC update, ROC filings if OPC)"> <span>Prepare compliance calendar (GST returns, IEC update, ROC filings if OPC).</span></label></li>
+  </ul>
+
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button id="chk-copy" class="px-4 py-2 rounded-lg border font-semibold hover:bg-gray-50">Copy my 90‑day plan</button>
+    <span id="chk-copied" class="text-xs text-green-700 hidden">Copied.</span>
+  </div>
+</div>
+
+<!-- E3. Verbatim Text: Section 1 + Checklist + Conclusion -->
+<details class="group bg-white rounded-xl border shadow-sm p-6">
+  <summary class="font-semibold cursor-pointer flex items-center justify-between">
+    <span>Show Exact Text (verbatim): Regulatory Context, 90‑Day Checklist & Conclusion</span>
+    <span class="text-xs text-slate-500">toggle</span>
+  </summary>
+  <div class="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
+1. Regulatory Context (Common to Both)
+Whether operating as a Sole Proprietorship or OPC, online B2B businesses in India must adhere to certain mandatory compliance requirements:
+1. GST Registration
+• Mandatory if turnover exceeds ₹40 lakh (goods) or ₹20 lakh (services).
+• Compulsory for inter-state supply in specific cases, or when required under reverse charge provisions.
+• Regular GST filings (GSTR-1, GSTR-3B) are needed.
+2. E-Invoicing
+• Compulsory if aggregate turnover (across all PAN-linked businesses) exceeds ₹5 crore in any financial year since 2017–18.
+3. Import/Export (IEC)
+• An Import Export Code (IEC) from DGFT is mandatory for cross-border trade.
+• IEC must be updated annually between April 1 and June 30, failing which it is deactivated until updated.
+4. Data Protection (DPDP Act, 2023)
+• Online businesses collecting customer data are “Data Fiduciaries.”
+• Requirements: user consent, clear privacy notice, security safeguards, user rights (access, correction, erasure), and mandatory breach notifications to the Data Protection Board & affected individuals.
+5. Payments
+• If collecting payments only via licensed Payment Gateways/Aggregators (like Razorpay, Stripe), you’re treated as a merchant.
+• Running a marketplace (settling funds to multiple sellers) requires RBI authorization under Payment Aggregator regulations.
+6. Marketplace Rules
+• E-commerce operators must comply with:
+• Income Tax TDS (Section 194-O): 0.1% of gross sales (from 1 Oct 2024).
+• GST TCS (Section 52): deducted by e-commerce operators.
+
+6. First 90-Day Compliance Checklist (Both Structures)
+1. Register brand domain + file trademark.
+2. Get GST registration if required.
+3. Apply for IEC if cross-border business planned (set reminder for annual update).
+4. Draft privacy policy, data protection agreements, and implement DPDP controls.
+5. Open current account with valid proofs.
+6. Integrate with licensed payment gateway.
+7. Draft vendor/customer contracts & refund policy.
+8. Setup accounting system for GST & income tax.
+9. Prepare compliance calendar (GST returns, IEC update, ROC filings if OPC).
+
+Conclusion
+• Sole Proprietorship is best for low-risk, early-stage experimentation.
+• OPC is best for scaling, credibility, liability protection, and preparing for future investment.
+For an online B2B venture, if your target includes large corporates, exports, or funding, OPC is the stronger long-term choice. If it’s a low-risk trial run, start with Sole Proprietorship and migrate later.
+  </div>
+</details>
+
+        <div class="p-6 bg-white rounded-xl border shadow-sm">
+          <p class="text-sm text-gray-500">Coming in Part 6: interactive compliance checklist and DPDP consent builder.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center mt-12 pt-8 border-t border-gray-200">
+      <p class="text-sm text-gray-500">
+        This interactive tool is for informational purposes only. Consult a qualified Chartered Accountant and legal professional before making business decisions.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Base interactions: router + scroll spy -->
+  <script>
+    // Router buttons scroll to sections
+    document.querySelectorAll('#router [data-target]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const target = document.querySelector(btn.dataset.target);
+        if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // Scroll spy highlights current nav link
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll',()=>{
+      let current='';
+      sections.forEach(sec=>{
+        const top = sec.offsetTop;
+        if(window.pageYOffset >= top - 120){ current = sec.id; }
+      });
+      navLinks.forEach(link=>{
+        link.classList.remove('font-extrabold','text-[color:var(--blue)]');
+        if(link.getAttribute('href').includes(current)){
+          link.classList.add('font-extrabold','text-[color:var(--blue)]');
+        }
+      });
+    });
+     // --- Part 2: Sole Proprietorship interactivity ---
+
+  // INR formatter
+  function spINR(n){
+    return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:0}).format(n);
+  }
+
+  // 44AD presumptive calculator (illustrative)
+  const spTurnover = document.getElementById('sp-turnover');
+  const spTurnoverVal = document.getElementById('sp-turnover-val');
+  const spIncomeEl = document.getElementById('sp-income');
+  const spTaxEl = document.getElementById('sp-tax');
+  const spRate6 = document.getElementById('sp-rate-6');
+  const spRate8 = document.getElementById('sp-rate-8');
+
+  let spRate = 0.06; // default illustrative rate
+
+  function spPersonalTaxWithCess(income){
+    let x=income, tax=0; // simple old-regime slabs + 4% cess (illustrative)
+    if(x>1000000){ tax += (x-1000000)*0.30; x=1000000; }
+    if(x>500000){ tax += (x-500000)*0.20; x=500000; }
+    if(x>250000){ tax += (x-250000)*0.05; }
+    return tax*1.04;
+  }
+
+  function spUpdateCalc(){
+    const t = parseFloat(spTurnover.value || '0');
+    spTurnoverVal.textContent = spINR(t);
+    const presumptive = t * spRate;
+    const tax = spPersonalTaxWithCess(presumptive);
+    spIncomeEl.textContent = spINR(presumptive);
+    spTaxEl.textContent = spINR(tax);
+  }
+
+  if(spRate6 && spRate8){
+    spRate6.addEventListener('click', ()=>{ spRate=0.06; spRate6.classList.add('bg-yellow-100'); spRate8.classList.remove('bg-yellow-100'); spUpdateCalc(); });
+    spRate8.addEventListener('click', ()=>{ spRate=0.08; spRate8.classList.add('bg-yellow-100'); spRate6.classList.remove('bg-yellow-100'); spUpdateCalc(); });
+  }
+  if(spTurnover){ spTurnover.addEventListener('input', spUpdateCalc); spUpdateCalc(); }
+
+  // Bank proof list generator
+  const btnProof = document.getElementById('btn-proof-list');
+  const proofOut = document.getElementById('proof-output');
+  const checks = document.querySelectorAll('.sole-check-item');
+  if(btnProof){
+    btnProof.addEventListener('click', ()=>{
+      const selected = Array.from(checks).filter(c=>c.checked).map(c=>c.dataset.label);
+      if(selected.length===0){
+        proofOut.textContent = 'Select any two proofs to open a current account (e.g., GSTIN, Udyam, Shop & Establishments, IEC).';
+      }else{
+        proofOut.textContent = 'Selected proofs: ' + selected.join(', ') + '. Banks typically require two proofs of business.';
+      }
+    });
+  }
+   // ---------- OPC Interactivity (Module B) ----------
+
+  // Utility: INR
+  function opcINR(n){
+    return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:0}).format(n);
+  }
+
+  // B2: Relaxations summary
+  const rNRI = document.getElementById('opc-nri');
+  const rLimits = document.getElementById('opc-limits');
+  const rConvert = document.getElementById('opc-convert');
+  const relaxNote = document.getElementById('relaxation-note');
+  function updateRelaxations(){
+    const picks = [];
+    if(rNRI && rNRI.checked) picks.push('NRI incorporation (120 days residence)');
+    if(rLimits && rLimits.checked) picks.push('Conversion turnover/paid-up limits removed');
+    if(rConvert && rConvert.checked) picks.push('Voluntary conversion to Pvt. Ltd. anytime');
+    relaxNote.textContent = picks.length
+      ? 'Selected relaxations: ' + picks.join('; ') + '.'
+      : '';
+  }
+  [rNRI,rLimits,rConvert].forEach(el=>{ if(el){ el.addEventListener('change', updateRelaxations); }});
+  updateRelaxations();
+
+  // B4: Compliance due dates
+  const soleDir = document.getElementById('sole-director');
+  const boardNote = document.getElementById('board-note');
+  const fyEnd = document.getElementById('fy-end');
+  const dueAOC4 = document.getElementById('due-aoc4');
+  const dueMGT7A = document.getElementById('due-mgt7a');
+
+  function addDays(date, days){
+    const d = new Date(date.getTime());
+    d.setDate(d.getDate()+days);
+    return d;
+  }
+  function fmt(d){
+    return d.toLocaleDateString('en-IN',{year:'numeric',month:'short',day:'numeric'});
+  }
+  function calcDueDates(){
+    if(!fyEnd || !fyEnd.value) { dueAOC4.textContent='—'; dueMGT7A.textContent='—'; return; }
+    const end = new Date(fyEnd.value+'T00:00:00');
+    const aoc4 = addDays(end, 180);
+    const mgt7a = addDays(aoc4, 60); // guided window after AOC-4 due date
+    dueAOC4.textContent = fmt(aoc4);
+    dueMGT7A.textContent = fmt(mgt7a);
+  }
+  if(fyEnd){ fyEnd.addEventListener('change', calcDueDates); }
+
+  function updateBoard(){
+    if(!boardNote || !soleDir) return;
+    boardNote.textContent = soleDir.checked
+      ? 'Sole director selected: half-yearly board meeting requirement is waived.'
+      : 'If more than one director, hold at least one meeting per half-year with 90-day gap.';
+  }
+  if(soleDir){ soleDir.addEventListener('change', updateBoard); }
+
+  // Set default FY end to 31 March of current FY
+  (function initFY(){
+    if(!fyEnd) return;
+    const now = new Date();
+    const fyYear = now.getMonth() >= 3 ? now.getFullYear()+1 : now.getFullYear();
+    const def = new Date(fyYear, 2, 31); // March is month 2 (0-index)
+    fyEnd.value = def.toISOString().slice(0,10);
+    calcDueDates();
+  })();
+  updateBoard();
+
+  // B5: Corporate tax estimator
+  const opcTurnover = document.getElementById('opc-turnover');
+  const opcTurnoverVal = document.getElementById('opc-turnover-val');
+  const opcMargin = document.getElementById('opc-margin');
+  const opcMarginVal = document.getElementById('opc-margin-val');
+  const opcProfit = document.getElementById('opc-profit');
+  const opcTax = document.getElementById('opc-tax');
+
+  function updateOPCTax(){
+    if(!opcTurnover || !opcMargin) return;
+    const t = parseFloat(opcTurnover.value||'0');
+    const m = parseFloat(opcMargin.value||'0');
+    opcTurnoverVal.textContent = opcINR(t);
+    opcMarginVal.textContent = m + '%';
+    const profit = t * (m/100);
+    const tax = profit * 0.2517; // illustrative effective rate for 115BAA + cess
+    if(opcProfit) opcProfit.textContent = opcINR(profit);
+    if(opcTax) opcTax.textContent = opcINR(tax);
+  }
+  if(opcTurnover){ opcTurnover.addEventListener('input', updateOPCTax); }
+  if(opcMargin){ opcMargin.addEventListener('input', updateOPCTax); }
+  updateOPCTax();
+  // ---------------- Module D: Decision Framework ----------------
+
+  // Scenario quick-picks
+  const scnOut = document.getElementById('scenario-output');
+  const scenarioButtons = document.querySelectorAll('#module-framework .scenario-card');
+  const scenarioMap = {
+    mvp: {
+      title: 'Recommendation: Sole Proprietorship (Temporary)',
+      color: 'var(--orange)',
+      text: 'Pragmatic for short-term, low-risk MVPs. Fast and low-cost to validate. Convert to OPC/Pvt Ltd once product-market fit is achieved to mitigate unlimited liability.'
+    },
+    saas: {
+      title: 'Recommendation: One Person Company (OPC)',
+      color: 'var(--blue)',
+      text: 'Enterprise/SaaS work needs limited liability and credibility. OPC helps you pass vendor due diligence and is scalable.'
+    },
+    export: {
+      title: 'Recommendation: One Person Company (OPC)',
+      color: 'var(--blue)',
+      text: 'Cross-border buyers and banks prefer corporate structures. OPC presents a stable identity and eases compliance.'
+    },
+    funding: {
+      title: 'Recommendation: One Person Company (OPC)',
+      color: 'var(--blue)',
+      text: 'Investors fund corporate entities. OPC gives a clean base and path to convert to a Private Limited Company for equity.'
+    }
+  };
+  scenarioButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      scenarioButtons.forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const key = btn.dataset.scenario;
+      const r = scenarioMap[key];
+      scnOut.innerHTML = `<div class="font-semibold mb-1" style="color:${r.color};">${r.title}</div><div class="text-sm">${r.text}</div>`;
+    });
+  });
+
+  // Decision Wizard
+  const btnRun = document.getElementById('btn-run-decision');
+  const btnReset = document.getElementById('btn-reset-decision');
+  const q2 = document.getElementById('q2');
+  const q3Ent = document.getElementById('q3-enterprise');
+  const q3Exp = document.getElementById('q3-export');
+  const q3Fund = document.getElementById('q3-funding');
+  const decisionOut = document.getElementById('decision-output');
+
+  function getQ1(){
+    const picked = document.querySelector('input[name="q1"]:checked');
+    return picked ? picked.value : '';
+  }
+
+  function recommend(){
+    const q1 = getQ1();          // simplicity | structure
+    const exposure = q2.value;   // low | medium | high
+    const enterprise = q3Ent.checked;
+    const exportBiz = q3Exp.checked;
+    const funding = q3Fund.checked;
+
+    // Scoring model: + points toward OPC; negative toward Sole
+    let score = 0;
+    if(q1==='structure') score += 2; else if(q1==='simplicity') score -= 1;
+    if(exposure==='medium') score += 1;
+    if(exposure==='high') score += 3;
+    if(enterprise) score += 2;
+    if(exportBiz) score += 2;
+    if(funding) score += 3;
+
+    // Thresholds
+    const resultOPC = score >= 2;
+    const title = resultOPC ? 'One Person Company (OPC)' : 'Sole Proprietorship';
+    const color = resultOPC ? 'var(--blue)' : 'var(--orange)';
+
+    // Reasoning bullets
+    const reasons = [];
+    if(q1==='structure') reasons.push('You prioritise structure/credibility over speed.');
+    if(q1==='simplicity') reasons.push('You prioritise speed and low setup cost.');
+    if(exposure) reasons.push(`Liability exposure: ${exposure}.`);
+    if(enterprise) reasons.push('Enterprise clients expected.');
+    if(exportBiz) reasons.push('Cross-border/exports expected.');
+    if(funding) reasons.push('Equity funding planned.');
+
+    // Next steps
+    const nextSteps = resultOPC
+      ? ['Start SPICe+ (Part A name reservation).',
+         'Prepare DIN/DSC, MOA/AOA, nominee consent.',
+         'Plan annual statutory audit and ROC filings (AOC-4, MGT-7A).']
+      : ['Obtain local registrations (Udyam/Shop Act) as needed.',
+         'Open current account with two proofs (e.g., GSTIN, Udyam, IEC).',
+         'Track GST/e-invoice thresholds and DPDP compliance.'];
+
+    decisionOut.innerHTML = `
+      <div class="text-lg font-bold mb-1" style="color:${color};">Recommended: ${title}</div>
+      <div class="text-sm text-slate-700 mb-2">Why:</div>
+      <ul class="list-disc pl-5 text-sm text-slate-800 space-y-1">
+        ${reasons.map(r=>`<li>${r}</li>`).join('')}
+      </ul>
+      <div class="text-sm text-slate-700 mt-3 mb-1">Suggested next steps:</div>
+      <ul class="list-disc pl-5 text-sm text-slate-800 space-y-1">
+        ${nextSteps.map(s=>`<li>${s}</li>`).join('')}
+      </ul>
+    `;
+  }
+
+  if(btnRun){ btnRun.addEventListener('click', recommend); }
+  if(btnReset){
+    btnReset.addEventListener('click', ()=>{
+      document.querySelectorAll('input[name="q1"]').forEach(i=>i.checked=false);
+      if(q2) q2.value = '';
+      if(q3Ent) q3Ent.checked = false;
+      if(q3Exp) q3Exp.checked = false;
+      if(q3Fund) q3Fund.checked = false;
+      decisionOut.innerHTML = '<div class="text-sm text-slate-700">Your personalized recommendation will appear here.</div>';
+    });
+  }
+  
+  </script>
+</body>
+</html>
